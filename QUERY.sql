@@ -11,3 +11,12 @@ CREATE TABLE Users (
     phone_number VARCHAR(20)
 );
 
+
+CREATE TABLE Matches (
+    match_id INT PRIMARY KEY,
+    fixture VARCHAR(150) NOT NULL,
+    tournament_category VARCHAR(100) NOT NULL,
+    base_ticket_price DECIMAL(10, 2) NOT NULL,
+    match_status VARCHAR(50) NOT NULL
+);
+

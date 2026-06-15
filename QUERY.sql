@@ -20,3 +20,13 @@ CREATE TABLE Matches (
     match_status VARCHAR(50) NOT NULL
 );
 
+CREATE TABLE Bookings (
+    booking_id INT PRIMARY KEY,
+    user_id INT,
+    match_id INT,
+    seat_number VARCHAR(10),
+    payment_status VARCHAR(50),
+    total_cost DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (match_id) REFERENCES Matches(match_id) ON DELETE CASCADE
+);
